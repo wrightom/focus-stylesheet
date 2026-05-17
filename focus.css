@@ -1,0 +1,259 @@
+/*
+ * Focus Stylesheet - YouTube Module
+ * Consolidated for Safari User Stylesheet compatibility (which often blocks @import).
+ * To toggle features, comment out the relevant sections below.
+ */
+
+/* ==========================================================================
+   1. GLOBAL DISTRACTIONS (Sidebar, Masthead, Navigation)
+   ========================================================================== */
+
+ytd-app ytd-guide-renderer,
+ytd-app ytd-mini-guide-renderer,
+ytd-app #guide,
+ytd-app[guide-persistent-and-visible] #guide-content,
+ytd-app #mini-guide-renderer,
+ytd-app ytd-guide-section-renderer,
+ytd-app ytd-guide-signin-promo-renderer {
+    display: none !important;
+}
+
+ytd-app ytd-topbar-logo-renderer,
+ytd-app #logo,
+ytd-app #voice-search-button,
+ytd-app #buttons.ytd-masthead,
+ytd-app ytd-button-renderer.style-scope.ytd-masthead,
+ytd-app #ticker,
+ytd-app #interstitial,
+ytd-app #masthead-ad,
+ytd-app ytd-banner-renderer,
+ytd-app ytd-statement-banner-renderer,
+ytd-app ytd-notification-topbar-button-renderer,
+ytd-app #start #guide-button,
+ytd-app #start #logo {
+    display: none !important;
+}
+
+/* Center the search box since logo/buttons are gone */
+ytd-app ytd-masthead #container #center {
+    margin-left: auto !important;
+    margin-right: auto !important;
+}
+
+/* ==========================================================================
+   2. HOMEPAGE CONTENT
+   ========================================================================== */
+
+ytd-app ytd-browse[page-subtype="home"] #primary,
+ytd-app ytd-browse[page-subtype="home"] #secondary,
+ytd-app ytd-browse[page-subtype="home"] ytd-rich-grid-renderer {
+    display: none !important;
+}
+
+/* ==========================================================================
+   3. SEARCH RESULTS (Text-only, no thumbnails)
+   ========================================================================== */
+
+ytd-app ytd-search ytd-thumbnail,
+ytd-app ytd-search #thumbnail,
+ytd-app ytd-search yt-thumbnail-view-model,
+ytd-app ytd-search .yt-lockup-view-model-content-image,
+ytd-app ytd-search ytd-ad-slot-renderer,
+ytd-app ytd-search ytd-shelf-renderer,
+ytd-app ytd-search ytd-horizontal-card-list-renderer,
+ytd-app ytd-search ytd-playlist-renderer,
+ytd-app ytd-search ytd-channel-renderer #avatar,
+ytd-app ytd-search ytd-channel-renderer #subscribe-button,
+ytd-app ytd-search ytd-video-renderer #avatar-section,
+ytd-app ytd-search #avatar-section,
+ytd-app ytd-search grid-shelf-view-model,
+ytd-app ytd-search #metadata-line,
+ytd-app ytd-search #menu,
+ytd-app ytd-search #channel-info,
+ytd-app ytd-search .ytd-video-meta-block {
+    display: none !important;
+}
+
+/* Clean up search result layout without thumbnails */
+ytd-app ytd-video-renderer #dismissible {
+    flex-direction: column !important;
+    padding: 10px 0 !important;
+}
+
+ytd-app ytd-video-renderer #text-container,
+ytd-app ytd-video-renderer #description-text {
+    max-width: 800px !important;
+    margin-left: 0 !important;
+}
+
+/* ==========================================================================
+   4. VIDEO PAGE
+   ========================================================================== */
+
+/* Hide recommendations (secondary column) */
+ytd-app ytd-watch-flexy #secondary,
+ytd-app #secondary.ytd-watch-flexy {
+    display: none !important;
+}
+
+/* Hide comments and chat */
+ytd-app ytd-comments,
+ytd-app #comments,
+ytd-app #chat,
+ytd-app ytd-live-chat-frame {
+    display: none !important;
+}
+
+/* Hide interaction buttons & metadata distractions */
+ytd-app #top-level-buttons-computed,
+ytd-app ytd-menu-renderer,
+ytd-app #subscribe-button,
+ytd-app ytd-video-primary-info-renderer #container #info #menu-container,
+ytd-app ytd-sentiment-bar-renderer,
+ytd-app ytd-video-secondary-info-renderer #subscribe-button,
+ytd-app #sponsor-button,
+ytd-app #purchase-button,
+ytd-app #info-text.ytd-video-primary-info-renderer,
+ytd-app #owner.ytd-video-secondary-info-renderer #avatar,
+ytd-app #owner.ytd-video-secondary-info-renderer #subscribe-button {
+    display: none !important;
+}
+
+/* Hide extra shelves/sections */
+ytd-app ytd-merch-shelf-renderer,
+ytd-app ytd-donation-shelf-renderer,
+ytd-app ytd-playlist-panel-renderer,
+ytd-app ytd-clarification-renderer,
+ytd-app ytd-structured-description-content-renderer {
+    display: none !important;
+}
+
+/* Video Player Layout: Expand to full width */
+ytd-app ytd-watch-flexy[flexy] #primary.ytd-watch-flexy {
+    max-width: 100% !important;
+    min-width: 100% !important;
+    padding-right: 0 !important;
+    margin-left: 0 !important;
+}
+
+ytd-app #primary-inner.ytd-watch-flexy {
+    max-width: 1200px !important;
+    margin: 0 auto !important;
+}
+
+/* Player Cleanup (End cards, suggestions) */
+ytd-app .ytp-ce-element,
+ytd-app .ytp-ce-video,
+ytd-app .ytp-ce-channel,
+ytd-app .ytp-pause-overlay,
+ytd-app .ytp-scroll-min,
+ytd-app .ytp-suggested-video-overlay {
+    display: none !important;
+}
+
+/* ==========================================================================
+   5. SHORTS REMOVAL
+   ========================================================================== */
+
+ytd-app ytd-rich-shelf-renderer[is-shorts],
+ytd-app ytd-reel-shelf-renderer,
+ytd-app ytd-reel-video-renderer,
+ytd-app [is-shorts],
+ytd-app a[href^="/shorts/"],
+ytd-app ytd-mini-guide-entry-renderer[aria-label="Shorts"],
+ytd-app ytd-guide-entry-renderer[entry-id="shorts"],
+ytd-app ytd-rich-shelf-renderer {
+    display: none !important;
+}
+
+/* ==========================================================================
+   7. PROMOTIONAL & MISC POPUPS
+   ========================================================================== */
+
+ytd-app ytd-mealbar-promo-renderer,
+ytd-app yt-upsell-dialog-renderer,
+ytd-app ytd-popup-container,
+ytd-app tp-yt-iron-overlay-backdrop {
+    display: none !important;
+}
+
+/* ==========================================================================
+   8. BBC DISTRACTION REMOVAL
+   ========================================================================== */
+
+/* Target BBC by identifying common class prefixes and structural IDs */
+html:has(body [class*="ssrcss"]) body,
+html:has(body #main-content) body {
+    background: #fff !important;
+    color: #000 !important;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif !important;
+}
+
+/* Hide Global Distractions (Header, Nav, Footer, Banners) */
+header, footer, nav, aside,
+[role="banner"], [role="navigation"], [role="contentinfo"],
+[data-testid="global-navigation"], [data-testid="product-navigation"],
+[data-testid="global-footer"], [data-testid="message-banner"],
+[data-testid="carousel-item"], [data-testid="information-panel"],
+[data-testid="spc-container"], [data-testid="panelcontent"],
+#orb-header, #orb-footer, #header-content {
+    display: none !important;
+}
+
+/* --- BBC INDEX PAGES (Home, News Home) --- */
+
+/* Hide all promo images, descriptions, metadata, and buttons */
+[data-testid="promo"] picture,
+[data-testid="promo"] img,
+[data-testid="promo"] p,
+[data-testid="promo"] button,
+[data-testid="promo"] [class*="MetadataStripContainer"],
+[data-testid="promo"] [class*="AttributionWrapper"],
+[data-testid="promo"] [class*="PageTypeIconContainer"],
+[data-testid="promo"] [class*="IconContainer"],
+[data-testid="promo"] [class*="GroupChildrenForWrapping"] {
+    display: none !important;
+}
+
+/* Simplify promo layout to plaintext links */
+[data-testid="promo"] {
+    display: block !important;
+    background: none !important;
+    padding: 0 !important;
+    margin: 12px 0 !important;
+    border: none !important;
+    height: auto !important;
+    min-height: 0 !important;
+}
+
+[data-testid="promo"] a {
+    font-size: 1.2rem !important;
+    color: #0000EE !important; /* Standard link blue */
+    text-decoration: underline !important;
+    font-weight: normal !important;
+    position: static !important; /* Remove absolute positioning overlays */
+}
+
+/* Limit to Top 10 Stories */
+/* Hide all list items in the main content area by default */
+#main-content li {
+    display: none !important;
+}
+
+/* Show only the first 10 list items (top stories) */
+#main-content li:nth-child(-n+10) {
+    display: list-item !important;
+    margin-left: 20px !important; /* Make it look like a list */
+}
+
+#main-content li:nth-child(-n+10) [data-testid="promo"] {
+    display: block !important;
+}
+
+/* Hide extra headings and sections */
+#main-content h2, 
+#main-content [class*="HierarchicalCollectionsWrapper"] h2,
+#main-content [class*="SimpleCollectionsWrapper"],
+#main-content [class*="OnwardJourneys"] {
+    display: none !important;
+}
